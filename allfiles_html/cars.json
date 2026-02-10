@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "name_en": "Mercedes S-Class 2020",
+    "name_ar": "مرسيدس اس كلاس ٢٠٢٠",
+    "category": "Luxury",
+    "description_en": "The ultimate symbol of luxury and prestige.",
+    "description_ar": "الرمز النهائي للفخامة والهيبة.",
+    "price": "Contact for Price",
+    "image": "assets/img/portfolio/mercedes_uniform.png",
+    "features": [
+      "Leather Seats",
+      "Sunroof",
+      "Chauffeur Service"
+    ]
+  },
+  {
+    "id": 2,
+    "name_en": "Mitsubishi Pajero 2020",
+    "name_ar": "ميتسوبيشي باجيرو ٢٠٢٠",
+    "category": "SUV",
+    "description_en": "Powerful performance for any terrain.",
+    "description_ar": "أداء قوي لأي تضاريس.",
+    "price": "Contact for Price",
+    "image": "assets/img/portfolio/suv_uniform.png",
+    "features": [
+      "4x4",
+      "Spacious Interior",
+      "Family Friendly"
+    ]
+  },
+  {
+    "id": 3,
+    "name_en": "Hyundai Tucson 2021",
+    "name_ar": "هيونداي توسان ٢٠٢١",
+    "category": "SUV",
+    "description_en": "Modern design and superior comfort.",
+    "description_ar": "تصميم حديث وراحة فائقة.",
+    "price": "Contact for Price",
+    "image": "assets/img/portfolio/suv_uniform.png",
+    "features": [
+      "Fuel Efficient",
+      "Climate Control",
+      "Bluetooth"
+    ]
+  },
+  {
+    "id": 4,
+    "name_en": "Kia Cerato 2021",
+    "name_ar": "كيا سيراتو ٢٠٢١",
+    "category": "Economy",
+    "description_en": "Fuel efficient and perfect for city driving.",
+    "description_ar": "اقتصادية في استهلاك الوقود ومثالية للقيادة في المدينة.",
+    "price": "Contact for Price",
+    "image": "assets/img/portfolio/economy_uniform.png",
+    "features": [
+      "Budget Friendly",
+      "Smooth Handling",
+      "Compact Size"
+    ]
+  },
+  {
+    "id": 5,
+    "name_en": "Toyota Corolla 2021",
+    "name_ar": "تويوتا كورولا ٢٠٢١",
+    "category": "Economy",
+    "description_en": "Reliable and comfortable sedan.",
+    "description_ar": "سيدان موثوقة ومريحة.",
+    "price": "Contact for Price",
+    "image": "assets/img/portfolio/economy_uniform.png",
+    "features": [
+      "High MPG",
+      "Spacious Trunk",
+      "Safe"
+    ]
+  },
+  {
+    "id": 6,
+    "name_en": "Hyundai H1",
+    "name_ar": "هيونداي اتش ١",
+    "category": "Minibus",
+    "description_en": "Perfect for group travel and tours.",
+    "description_ar": "مثالية للسفر الجماعي والجولات.",
+    "price": "Contact for Price",
+    "image": "assets/img/portfolio/minibus_uniform.png",
+    "features": [
+      "9+ Seats",
+      "Ample Luggage Space",
+      "Air Conditioner"
+    ]
+  },
+  {
+    "id": 1770479571852,
+    "name_en": "toyota corolla",
+    "name_ar": "",
+    "category": "Luxury",
+    "description_en": "",
+    "features": [],
+    "image": "assets/img/portfolio/uploads/1770479571846-0.png"
+  }
+]
