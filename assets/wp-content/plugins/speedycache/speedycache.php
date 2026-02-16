@@ -214,14 +214,6 @@ function speedycache_update_check(){
 		\SpeedyCache\Util::set_config_file();
 	}
 	
-	// TODO: Remove when the version above 1.2.7 is 90% in adoption.
-	if(version_compare($current_version, '1.2.8', '<')){
-		$options = get_option('speedycache_options', []);
-		$options['logged_in_user'] = false;
-
-		update_option('speedycache_options', $options);
-	}
-
 	// Save the new Version
 	update_option('speedycache_version', SPEEDYCACHE_VERSION);
 }
