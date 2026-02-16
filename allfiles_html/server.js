@@ -4,6 +4,7 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const multer = require('multer');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -74,7 +75,18 @@ app.post('/login', (req, res) => {
   const adminUser = process.env.ADMIN_USER || 'admin';
   const adminPass = process.env.ADMIN_PASS || 'admin123';
 
-  if (username === adminUser && password === adminPass) {
+  // Ensure inputs are strings to prevent errors during hashing
+  const inputUser = String(username || '');
+  const inputPass = String(password || '');
+
+  // Helper function for hashing
+  const hash = (str) => crypto.createHash('sha256').update(str).digest();
+
+  // Constant-time comparison
+  const userMatch = crypto.timingSafeEqual(hash(inputUser), hash(adminUser));
+  const passMatch = crypto.timingSafeEqual(hash(inputPass), hash(adminPass));
+
+  if (userMatch && passMatch) {
     req.session.user = { username: username };
     res.redirect('/admin');
   } else {
