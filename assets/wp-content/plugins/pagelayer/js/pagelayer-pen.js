@@ -1349,17 +1349,23 @@ class PagelayerPen{
 			
 		});
 		
-		// TODO need to correct this function update the select
-		container.on('update', function(){
-			var item = container.find('.pagelayer-pen-selected');
+		// Corrected update function
+		container.on("update", function(){
+			var val = select.val();
+			var item = container.find(".pagelayer-pen-picker-item").filter(function(){
+				return jQuery(this).attr("data-value") == val;
+			});
 			
 			if(item.length < 1){
-				item = container.find('.pagelayer-pen-picker-item').first();
+				item = container.find(".pagelayer-pen-selected");
+			}
+
+			if(item.length < 1){
+				item = container.find(".pagelayer-pen-picker-item").first();
 			}
 			
 			selectItem(item[0]);
 		});
-		
 		container.trigger('update');
 		
 		return container;
