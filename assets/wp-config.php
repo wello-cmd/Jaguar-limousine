@@ -20,24 +20,44 @@ define('WP_CACHE', true); // Added by SpeedyCache
  * @package WordPress
  */
 
+/**
+ * Load .env file from project root if it exists
+ */
+$env_file = dirname(__DIR__) . '/.env';
+if (file_exists($env_file)) {
+    $lines = file($env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;
+        if (strpos($line, '=') === false) continue;
+        list($name, $value) = explode('=', $line, 2);
+        $name = trim($name);
+        $value = trim($value);
+        if (!getenv($name) && !isset($_SERVER[$name]) && !isset($_ENV[$name])) {
+            putenv("$name=$value");
+            $_ENV[$name] = $value;
+            $_SERVER[$name] = $value;
+        }
+    }
+}
+
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define( 'DB_NAME', 'jaguarli_wp979' );
+define( 'DB_NAME', getenv('DB_NAME') );
 
 /** Database username */
-define( 'DB_USER', 'jaguarli_wp979' );
+define( 'DB_USER', getenv('DB_USER') );
 
 /** Database password */
-define( 'DB_PASSWORD', '8[n)SGzp75' );
+define( 'DB_PASSWORD', getenv('DB_PASSWORD') );
 
 /** Database hostname */
-define( 'DB_HOST', 'localhost' );
+define( 'DB_HOST', getenv('DB_HOST') );
 
 /** Database charset to use in creating database tables. */
-define( 'DB_CHARSET', 'utf8mb4' );
+define( 'DB_CHARSET', getenv('DB_CHARSET') );
 
 /** The database collate type. Don't change this if in doubt. */
-define( 'DB_COLLATE', '' );
+define( 'DB_COLLATE', getenv('DB_COLLATE') );
 
 /**#@+
  * Authentication unique keys and salts.
@@ -50,14 +70,14 @@ define( 'DB_COLLATE', '' );
  *
  * @since 2.6.0
  */
-define( 'AUTH_KEY',         'mdcw3j8ppxpa00hjxk0umofx7tocbaa4gqk8pb0wkokypcctl96gxarkbnexgzls' );
-define( 'SECURE_AUTH_KEY',  'onlctcxn1am98fkzslrt520bvybvzzx9pqc2unjcdnwaskwitochdpolftp10a7f' );
-define( 'LOGGED_IN_KEY',    '0e4gt23klbtbaixh4o28g0aegoa5mvuteo1vqjvkc3vtwe6jhwhevteuvj7faeqt' );
-define( 'NONCE_KEY',        'qnch3xqt68mnpegnd8p5twp38wp2lmvzwfzqkbtehzih8ei61r3aarex5fcsoy6o' );
-define( 'AUTH_SALT',        'j4pq5pyikinkyut092194jjpuczshgzpbcjioo5ggazgko7lxujppfq5hdzqmrcg' );
-define( 'SECURE_AUTH_SALT', 'ifmlgmhdzhui3qx9q2wz1dtcg443eu2cogohxqp5xqnn7awy1lkafyrqo8ezoqll' );
-define( 'LOGGED_IN_SALT',   'tjbknzd048eyzuq1eshmhyxbsykhqtuqvesk0abfphmzqopjatgohe77iz5ampxd' );
-define( 'NONCE_SALT',       'dqoe2xob5eujck2gvzpiiiluvwdsg93zglkc79egjvpkyjuhbhe2briicsokwj23' );
+define( 'AUTH_KEY',         getenv('AUTH_KEY') );
+define( 'SECURE_AUTH_KEY',  getenv('SECURE_AUTH_KEY') );
+define( 'LOGGED_IN_KEY',    getenv('LOGGED_IN_KEY') );
+define( 'NONCE_KEY',        getenv('NONCE_KEY') );
+define( 'AUTH_SALT',        getenv('AUTH_SALT') );
+define( 'SECURE_AUTH_SALT', getenv('SECURE_AUTH_SALT') );
+define( 'LOGGED_IN_SALT',   getenv('LOGGED_IN_SALT') );
+define( 'NONCE_SALT',       getenv('NONCE_SALT') );
 
 /**#@-*/
 
