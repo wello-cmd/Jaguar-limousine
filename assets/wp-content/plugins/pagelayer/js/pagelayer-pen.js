@@ -334,6 +334,7 @@ class PagelayerPen{
 			});
 			
 			// TODO skip if format is not exist
+			if(group.children.length === 0) return;
 			toolbar[0].appendChild(group);
 		});
 		
