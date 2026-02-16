@@ -3383,8 +3383,33 @@ function pagelayer_save_sections(sel, section = 'section'){
 	
 	// This function for ajax success call back of global sections
 	pagelayer_ajax_func['global_section'] = function(obj){
-		// TODO: For global Sections
-		//console.log(obj);
+
+		if(pagelayer_empty(obj['success'])){
+			return;
+		}
+
+		for(var post_id in obj['success']){
+
+			pagelayer_set_ele_global(jEle, post_id);
+
+			// Add global
+			jData = {};
+			jData['post_id'] = post_id;
+			jData['title'] = title;
+			jData['$'] = jEle;
+			jData['is_dirty'] = true;
+			jData['type'] = 'global_section';
+
+			// Add the array in global widgets array
+			if(pagelayer_empty(pagelayer_global_widgets)){
+				pagelayer_global_widgets = {};
+			}
+			pagelayer_global_widgets[post_id] = jData;
+
+			pagelayer.$$('.pagelayer-elpd-close').click();
+			break;
+		}
+
 	}
 	
 	// This function for ajax success call back of section s
@@ -3404,7 +3429,6 @@ function pagelayer_generate_sc_global_widget(){
 	// Create shortcode for all the global widgets
 	for(var y in pagelayer_global_widgets){
 		var cWidget = pagelayer_global_widgets[y];
-		
 		// If is_dirty empty then continue the loop
 		if(pagelayer_empty(cWidget['is_dirty'])){
 			continue;
@@ -3414,7 +3438,7 @@ function pagelayer_generate_sc_global_widget(){
 		global_widgets[y]['title'] = cWidget['title'];
 		global_widgets[y]['post_id'] = pagelayer_empty(cWidget['post_id']) ? 0 : cWidget['post_id'];
 		global_widgets[y]['post_type'] = 'pagelayer-template';
-		global_widgets[y]['type'] = 'global_widget';
+		global_widgets[y]['type'] = !pagelayer_empty(cWidget['type']) ? cWidget['type'] : 'global_widget';
 		
 		var content = pagelayer_generate_sc(jQuery(cWidget.$), true);
 		var tag = pagelayer_tag(jQuery(cWidget.$));
