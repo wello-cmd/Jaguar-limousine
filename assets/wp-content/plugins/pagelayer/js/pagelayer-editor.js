@@ -1540,7 +1540,9 @@ function pagelayer_element_add_child(pEle, sc, gProp){
 					
 					if(_tag == 'pl_col'){
 						// TODO: unable to set col width
-						pagelayer_renumber_col(hEle);
+						if(!pagelayer_get_att(curEle, 'col')){
+							pagelayer_renumber_col(hEle);
+						}
 					}else{
 						pagelayer_empty_col(hEle);
 					}
