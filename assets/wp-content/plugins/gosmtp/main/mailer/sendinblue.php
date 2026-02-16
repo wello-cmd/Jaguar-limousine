@@ -104,8 +104,8 @@ class Sendinblue extends Loader{
 			$responseCode = wp_remote_retrieve_response_code($response);
 			$responseBody = \json_decode($responseBody, true);
 			
-			// TODO: check the responseCode is 200 is correct
-			if($responseCode == 201){
+			// Check if response code is 201 (Created) or 200 (OK)
+			if($responseCode == 201 || $responseCode == 200){
 				$returnResponse = [
 					'status' => true,
 					'code' => $responseCode,
